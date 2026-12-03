@@ -24,9 +24,11 @@ class MaterielRepository extends ServiceEntityRepository
      */
     public function findAvecCategorie(?string $recherche = null): array
     {
+        // Les prêts sont chargés aussi, pour le badge Disponible / Emprunté sans requête en plus
         $qb = $this->createQueryBuilder('m')
-            ->addSelect('c')
+            ->addSelect('c', 'p')
             ->join('m.categorie', 'c')
+            ->leftJoin('m.prets', 'p')
             ->orderBy('m.nom', 'ASC');
 
         if ($recherche !== null && $recherche !== '') {
