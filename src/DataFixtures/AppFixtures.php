@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Entity\Pret;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -64,6 +65,24 @@ class AppFixtures extends Fixture
             $materiel->setDateAchat($date ? new \DateTimeImmutable($date) : null);
             $materiel->setDescription($description);
             $manager->persist($materiel);
+            $materiels[$materiel->getReference()] = $materiel;
+        }
+
+        // Trois prêts, dates relatives au jour du chargement :
+        // [référence, emprunteur, début, retour prévu, retour réel ou null]
+        $prets = [
+            ['MAT-0001', 'eleve@gestmat.fr', '-20 days', '-10 days', '-12 days'], // rendu
+            ['MAT-0004', 'eleve@gestmat.fr', '-2 days', '+5 days', null],         // en cours
+            ['MAT-0006', 'eleve2@gestmat.fr', '-15 days', '-3 days', null],       // en retard
+        ];
+        foreach ($prets as [$reference, $email, $debut, $prevue, $retour]) {
+            $pret = new Pret();
+            $pret->setMateriel($materiels[$reference]);
+            $pret->setEmprunteur($users[$email]);
+            $pret->setDateDebut(new \DateTimeImmutable('today '.$debut));
+            $pret->setDateRetourPrevue(new \DateTimeImmutable('today '.$prevue));
+            $pret->setDateRetour($retour ? new \DateTimeImmutable('today '.$retour) : null);
+            $manager->persist($pret);
         }
 
         $manager->flush();
