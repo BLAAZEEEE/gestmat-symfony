@@ -4,8 +4,9 @@ Application Symfony qui recense le matériel prêté par le lycée (ordinateurs,
 
 ## Installation
 
+Copier d'abord le fichier d'environnement :
+
 ```bash
-composer install
 cp .env.example .env
 ```
 
@@ -21,9 +22,10 @@ MAILER_DSN=null://null
 DEFAULT_URI=http://localhost
 ```
 
-Puis créer la base et charger les données de test :
+Puis installer les dépendances, créer la base et charger les données de test :
 
 ```bash
+composer install
 php bin/console doctrine:migrations:migrate -n
 php bin/console doctrine:fixtures:load -n
 php -S localhost:8000 -t public
