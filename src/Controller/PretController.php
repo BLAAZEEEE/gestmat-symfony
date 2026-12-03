@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Materiel;
 use App\Entity\Pret;
+use App\Entity\User;
 use App\Form\PretType;
+use App\Repository\PretRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,6 +17,18 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/prets', name: 'app_pret_')]
 class PretController extends AbstractController
 {
+    #[Route('', name: 'index', methods: ['GET'])]
+    #[IsGranted('ROLE_USER')]
+    public function index(PretRepository $repo): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        return $this->render('pret/index.html.twig', [
+            'prets' => $repo->findDeLEmprunteur($user),
+        ]);
+    }
+
     #[Route('/nouveau/{id}', name: 'new', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_GESTIONNAIRE')]
     public function new(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
