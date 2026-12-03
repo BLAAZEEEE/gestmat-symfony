@@ -75,6 +75,22 @@ class MaterielController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}/supprimer', name: 'delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('delete'.$materiel->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Jeton invalide : le matériel n\'a pas été supprimé.');
+
+            return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+        }
+
+        $em->remove($materiel);
+        $em->flush();
+        $this->addFlash('success', 'Le matériel a été supprimé.');
+
+        return $this->redirectToRoute('app_materiel_index');
+    }
+
     #[Route('/categorie/{id}', name: 'categorie', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function categorie(Categorie $categorie): Response
     {
