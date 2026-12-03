@@ -142,4 +142,16 @@ class Materiel
 
         return $this;
     }
+
+    // Disponible si aucun prêt n'est en cours (aucun prêt sans date de retour)
+    public function estDisponible(): bool
+    {
+        foreach ($this->prets as $pret) {
+            if ($pret->getDateRetour() === null) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
