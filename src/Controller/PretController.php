@@ -46,4 +46,23 @@ class PretController extends AbstractController
             'materiel' => $materiel,
         ]);
     }
+
+    #[Route('/{id}/retour', name: 'retour', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    public function retour(Request $request, Pret $pret, EntityManagerInterface $em): Response
+    {
+        $materielId = $pret->getMateriel()->getId();
+
+        if (!$this->isCsrfTokenValid('retour'.$pret->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Jeton invalide : le retour n\'a pas été enregistré.');
+        } elseif (!$pret->estEnCours()) {
+            $this->addFlash('danger', 'Ce prêt est déjà rendu.');
+        } else {
+            $pret->setDateRetour(new \DateTimeImmutable('today'));
+            $em->flush();
+            $this->addFlash('success', 'Le retour a été enregistré.');
+        }
+
+        return $this->redirectToRoute('app_materiel_show', ['id' => $materielId]);
+    }
 }
