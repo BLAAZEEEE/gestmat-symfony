@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Categorie;
 use App\Entity\Materiel;
 use App\Repository\MaterielRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,6 +30,14 @@ class MaterielController extends AbstractController
     {
         return $this->render('materiel/show.html.twig', [
             'materiel' => $materiel,
+        ]);
+    }
+
+    #[Route('/categorie/{id}', name: 'categorie', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function categorie(Categorie $categorie): Response
+    {
+        return $this->render('materiel/categorie.html.twig', [
+            'categorie' => $categorie,
         ]);
     }
 }
