@@ -108,4 +108,10 @@ class Pret
     {
         return $this->dateRetour === null;
     }
+
+    // En retard : pas encore rendu et la date de retour prévue est passée
+    public function estEnRetard(): bool
+    {
+        return $this->estEnCours() && $this->dateRetourPrevue < new \DateTimeImmutable('today');
+    }
 }

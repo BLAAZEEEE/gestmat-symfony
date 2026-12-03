@@ -51,7 +51,15 @@
                         <td>{{ pret.emprunteur.email }}</td>
                         <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
                         <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
-                        <td>{{ pret.dateRetour ? pret.dateRetour|date('d/m/Y') : 'En cours' }}</td>
+                        <td>
+                            {% if pret.dateRetour %}
+                                {{ pret.dateRetour|date('d/m/Y') }}
+                            {% elseif pret.estEnRetard %}
+                                <span class="badge text-bg-danger">En retard</span>
+                            {% else %}
+                                En cours
+                            {% endif %}
+                        </td>
                         <td>
                             {% if pret.estEnCours %}
                                 <form method="post" action="{{ path('app_pret_retour', {id: pret.id}) }}">

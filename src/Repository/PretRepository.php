@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Pret;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -31,6 +32,25 @@ class PretRepository extends ServiceEntityRepository
             ->setParameter('user', $user)
             ->orderBy('p.dateDebut', 'DESC')
             ->addOrderBy('p.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Les prêts en retard (non rendus, date de retour prévue dépassée), les plus anciens d'abord.
+     *
+     * @return Pret[]
+     */
+    public function findEnRetard(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->addSelect('m', 'u')
+            ->join('p.materiel', 'm')
+            ->join('p.emprunteur', 'u')
+            ->andWhere('p.dateRetour IS NULL')
+            ->andWhere('p.dateRetourPrevue < :aujourdhui')
+            ->setParameter('aujourdhui', new \DateTimeImmutable('today'), Types::DATE_IMMUTABLE)
+            ->orderBy('p.dateRetourPrevue', 'ASC')
             ->getQuery()
             ->getResult();
     }

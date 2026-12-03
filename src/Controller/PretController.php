@@ -29,6 +29,16 @@ class PretController extends AbstractController
         ]);
     }
 
+    // Bonus « Les retards » : les prêts non rendus dont la date prévue est dépassée
+    #[Route('/retards', name: 'retards', methods: ['GET'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    public function retards(PretRepository $repo): Response
+    {
+        return $this->render('pret/retards.html.twig', [
+            'prets' => $repo->findEnRetard(),
+        ]);
+    }
+
     #[Route('/nouveau/{id}', name: 'new', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_GESTIONNAIRE')]
     public function new(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
