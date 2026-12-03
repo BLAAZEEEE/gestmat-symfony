@@ -4,25 +4,7 @@ Application Symfony qui recense le matériel prêté par le lycée (ordinateurs,
 
 ## Installation
 
-Copier d'abord le fichier d'environnement :
-
-```bash
-cp .env.example .env
-```
-
-Dans `.env`, remplir au minimum :
-
-```
-APP_ENV=dev
-APP_SECRET=une_chaine_au_hasard
-APP_SHARE_DIR=var/share
-DATABASE_URL="sqlite:///%kernel.project_dir%/var/gestmat.db"
-MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
-MAILER_DSN=null://null
-DEFAULT_URI=http://localhost
-```
-
-Puis installer les dépendances, créer la base et charger les données de test :
+La base de données `gestmat` est un fichier SQLite (`var/gestmat.db`), configuré dans `.env`. Il n'y a rien à remplir.
 
 ```bash
 composer install
