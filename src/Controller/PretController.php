@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Materiel;
+use App\Entity\Pret;
+use App\Form\PretType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+#[Route('/prets', name: 'app_pret_')]
+class PretController extends AbstractController
+{
+    #[Route('/nouveau/{id}', name: 'new', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    public function new(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
+    {
+        if (!$materiel->estDisponible()) {
+            $this->addFlash('danger', 'Ce matériel est déjà emprunté : il ne peut pas être prêté.');
+
+            return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+        }
+
+        $pret = new Pret();
+        $pret->setMateriel($materiel);
+        // La date de début est toujours la date du jour, fixée ici et non par le formulaire
+        $pret->setDateDebut(new \DateTimeImmutable('today'));
+
+        $form = $this->createForm(PretType::class, $pret);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($pret);
+            $em->flush();
+            $this->addFlash('success', 'Le prêt a été enregistré.');
+
+            return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+        }
+
+        return $this->render('pret/new.html.twig', [
+            'form' => $form,
+            'materiel' => $materiel,
+        ]);
+    }
+}

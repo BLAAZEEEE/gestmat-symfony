@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prêter {{ materiel.nom }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Prêter « {{ materiel.nom }} »</h1>
+
+    <p>Référence {{ materiel.reference }} · date de début : {{ 'today'|date('d/m/Y') }}</p>
+
+    <div style="max-width: 28rem">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn btn-primary">Prêter</button>
+        {{ form_end(form) }}
+    </div>
+
+    <a class="btn btn-link mt-2 px-0" href="{{ path('app_materiel_show', {id: materiel.id}) }}">Retour au détail</a>
+{% endblock %}

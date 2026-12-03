@@ -22,6 +22,7 @@
     <div class="d-flex gap-2">
         <a class="btn btn-secondary" href="{{ path('app_materiel_index') }}">Retour au catalogue</a>
         {% if is_granted('ROLE_GESTIONNAIRE') %}
+            <a class="btn btn-success" href="{{ path('app_pret_new', {id: materiel.id}) }}">Prêter</a>
             <a class="btn btn-primary" href="{{ path('app_materiel_edit', {id: materiel.id}) }}">Modifier</a>
             <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}"
                   onsubmit="return confirm('Voulez-vous vraiment supprimer ce matériel ?');">
