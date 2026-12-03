@@ -5,6 +5,13 @@
 {% block body %}
     <h1>Matériel</h1>
 
+    <form method="get" action="{{ path('app_materiel_index') }}" class="d-flex gap-2 mb-3">
+        <input type="search" name="q" value="{{ q }}" placeholder="Nom du matériel" class="form-control">
+        <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
+    </form>
+
+    <p>{{ materiels|length }} résultat{{ materiels|length > 1 ? 's' }}</p>
+
     <table class="table table-striped">
         <thead>
             <tr>
