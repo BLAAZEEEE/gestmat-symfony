@@ -57,6 +57,7 @@ class AppFixtures extends Fixture
             ['Kit Arduino capteurs IoT', 'Kit Arduino', '2023-02-14', null],
         ];
 
+        $materiels = [];
         foreach ($donnees as $i => [$nom, $nomCategorie, $date, $description]) {
             $materiel = new Materiel();
             $materiel->setNom($nom);
