@@ -21,5 +21,6 @@
 
     <div class="d-flex gap-2">
         <a class="btn btn-secondary" href="{{ path('app_materiel_index') }}">Retour au catalogue</a>
+        <a class="btn btn-primary" href="{{ path('app_materiel_edit', {id: materiel.id}) }}">Modifier</a>
     </div>
 {% endblock %}

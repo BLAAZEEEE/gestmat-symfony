@@ -46,6 +46,26 @@ class MaterielController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}/modifier', name: 'edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(MaterielType::class, $materiel);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Pas de persist() : Doctrine suit déjà ce matériel chargé depuis la base
+            $em->flush();
+            $this->addFlash('success', 'Le matériel a été modifié.');
+
+            return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+        }
+
+        return $this->render('materiel/edit.html.twig', [
+            'form' => $form,
+            'materiel' => $materiel,
+        ]);
+    }
+
     // Identifiant inexistant : le MapEntity automatique renvoie une erreur 404
     #[Route('/{id}', name: 'show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Materiel $materiel): Response

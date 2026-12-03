@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ materiel.nom }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ materiel.nom }} »</h1>
+
+    {{ include('materiel/_form.html.twig', {button_label: 'Mettre à jour'}) }}
+
+    <a class="btn btn-link mt-2 px-0" href="{{ path('app_materiel_show', {id: materiel.id}) }}">Retour au détail</a>
+{% endblock %}
