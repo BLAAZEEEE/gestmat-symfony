@@ -2,4 +2,8 @@
 
 {% block body %}
     <h1>Prêt de matériel</h1>
+
+    <p class="lead">{{ nbMateriels }} matériel{{ nbMateriels > 1 ? 's' }} au total.</p>
+
+    <a class="btn btn-primary" href="{{ path('app_materiel_index') }}">Voir le catalogue</a>
 {% endblock %}
