@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Materiel;
 use App\Repository\MaterielRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,6 +20,15 @@ class MaterielController extends AbstractController
         return $this->render('materiel/index.html.twig', [
             'materiels' => $repo->findAvecCategorie($q),
             'q' => $q,
+        ]);
+    }
+
+    // Identifiant inexistant : le MapEntity automatique renvoie une erreur 404
+    #[Route('/{id}', name: 'show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(Materiel $materiel): Response
+    {
+        return $this->render('materiel/show.html.twig', [
+            'materiel' => $materiel,
         ]);
     }
 }
