@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Form\MaterielType;
 use App\Repository\MaterielRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +23,26 @@ class MaterielController extends AbstractController
         return $this->render('materiel/index.html.twig', [
             'materiels' => $repo->findAvecCategorie($q),
             'q' => $q,
+        ]);
+    }
+
+    #[Route('/nouveau', name: 'new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $materiel = new Materiel();
+        $form = $this->createForm(MaterielType::class, $materiel);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($materiel);
+            $em->flush();
+            $this->addFlash('success', 'Le matériel a été ajouté.');
+
+            return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+        }
+
+        return $this->render('materiel/new.html.twig', [
+            'form' => $form,
         ]);
     }
 
